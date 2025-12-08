@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리디튜드 방학 특강 안내</title>
+    
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* 메인 컬러: 민트(#32bfb6) */
+            --primary: #32bfb6;       
+            --primary-dark: #2aa39b;
+            --accent: #ffb74d;
+            --bg: #f8fbfb;
+            --white: #ffffff;
+            --text-main: #333333;
+            --text-sub: #555555;
+            --box-gray: #f0f0f0;    /* 회색 박스 배경 */
+            --box-mint: #e0f7fa;    /* 민트 강조 박스 배경 */
+            --text-mint-dark: #006064; /* 민트 박스 내 텍스트 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        /* 1. 상단 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 70px 20px 60px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 20px rgba(50, 191, 182, 0.2);
+        }
+        
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero p { opacity: 0.95; font-size: 1rem; font-weight: 500; }
+
+        /* 2. 컨테이너 */
+        .container {
+            max-width: 650px;
+            margin: -40px auto 0;
+            padding: 0 20px 100px;
+        }
+
+        /* 3. 카드 공통 디자인 */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(50, 191, 182, 0.1);
+        }
+
+        .card-header {
+            border-bottom: 2px solid #effcfb;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* 뱃지 스타일 */
+        .program-badge {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(50, 191, 182, 0.4);
+            display: inline-block;
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: #777;
+            font-weight: 600;
+        }
+
+        /* 메인 카피 문구 */
+        .main-copy {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* 회색 정보/고민 박스 */
+        .info-box {
+            background: var(--box-gray);
+            padding: 15px;
+            border-radius: 15px;
+            border-bottom-left-radius: 2px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #555;
+            display: flex;
+            align-items: flex-start;
+        }
+        .info-box i {
+            margin-right: 10px;
+            font-style: normal;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        /* 민트 강조 박스 */
+        .highlight-mint {
+            background-color: var(--box-mint);
+            color: var(--text-mint-dark);
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        /* 상세 내용 박스 (왼쪽 굵은 선) */
+        .subject-box {
+            background-color: #f4fdfc;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .subject-title {
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 체크리스트 스타일 */
+        .check-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .check-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 1rem;
+        }
+        .check-list li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 0.9rem;
+        }
+
+        .emphasis { color: #d32f2f; font-weight: bold; }
+
+        /* 하단 고정 버튼 */
+        .floating-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 20px 25px;
+            border-top: 1px solid #eee;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            flex: 1;
+            max-width: 300px;
+            padding: 15px 0;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.2s;
+            border: none;
+        }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-apply {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(50, 191, 182, 0.3);
+        }
+        .btn-kakao { background-color: #FEE500; color: #3C1E1E; }
+
+        .contact-info {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1 data-aos="fade-down">읽기에 진심인 학원<br>리디튜드 방학 특강</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="card" data-aos="fade-up">
+            <div class="card-header">
+                <div class="card-title">
+                    초등 저학년 방학 특강 
+                    <span class="program-badge">아깨삼독</span>
+                </div>
+                <div class="card-subtitle">(1학년 부터 5학년까지)</div>
+            </div>
+            
+            <div class="card-body">
+                <p class="main-copy">"아침의 뇌를 깨우는 독서 특강!"</p>
+
+                <div class="info-box">
+                    <i>⏰</i> 매주 월/수/금 오전 10시 ~ 오후 1시
+                </div>
+                <div class="info-box">
+                    <i>📅</i> 국어 비문학 3독 (1.5h) + 영어 다독 (1.5h)
+                </div>
+
+                <div class="highlight-mint">
+                    ✨ 방학 오전 시간을 알차게!<br>
+                    <strong>국어 비문학</strong>과 <strong>영어 원서 읽기</strong>를 동시에!
+                </div>
+
+                <div class="subject-box">
+                    <div class="subject-title">🇰🇷 국어 특강 내용</div>
+                    <ul class="check-list">
+                        <li>비문학 독서 후 <strong>3번 더 읽기 & 요약 정리</strong></li>
+                        <li>주제 찾기, 내용 일치, 추론 연습</li>
+                        <li>표, 마인드맵, 윈도우 패닝 등 다양한 요약 훈련</li>
+                    </ul>
+                </div>
+
+                <div class="subject-box">
+                    <div class="subject-title">🇺🇸 영어 특강 내용</div>
+                    <ul class="check-list">
+                        <li>내게 맞는 AR 레벨 <strong>50/70/100권 읽기 챌린지</strong></li>
+                        <li>어휘 정리, 영작, 북 리포트 작성</li>
+                        <li><strong>Weekly Debate:</strong> 매주 수요일 비문학 심층 토론</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <div class="card-header">
+                <div class="card-title">
+                    초등 5학년 이상
+                    <span class="program-badge">에픽 마스터</span>
+                </div>
+                <div class="card-subtitle">원장 헤더쌤 직강의 구문독해 비밀 클래스!!</div>
+            </div>
+            <div class="card-body">
+                <p class="main-copy">"해석의 미스테리를 풀어드립니다!"</p>
+
+                <div class="info-box">
+                    <i>🤔</i> "해석해 놓고도 무슨 뜻인지 모르는 경우가 많나요?"
+                </div>
+                <div class="info-box">
+                    <i>😥</i> "단어만 대충 연결해서 내 맘대로 해석하나요?"
+                </div>
+
+                <div class="highlight-mint">
+                    🔐 모든 영어 문장을 바로바로 해석하는<br>
+                    <strong>비밀 특별 훈련</strong>이 필요할 때!
+                </div>
+
+                <div class="subject-box">
+                    <div class="subject-title">🕵️‍♀️ 에픽 마스터 훈련 목표</div>
+                    <p style="margin-bottom:15px; font-size:0.95rem; color:#555;">
+                        세상에 복잡한 그 어떤 영어 문장도 해석할 수 있는 <strong>'해석의 기본기'</strong>를 갖춥니다.
+                    </p>
+                    <ul class="check-list">
+                        <li><strong>주 1회 6번 문장 나누기</strong> 수업 & 트레이닝</li>
+                        <li>해석이 안 되는 학생들을 위한 맞춤형 교정</li>
+                        <li>원장 헤더쌤의 가장 쉽고 효과적인 해석 파훼법</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <div class="card-header">
+                <div class="card-title">
+                    예비중1 / 중등 특강
+                    <span class="program-badge">문마중</span>
+                </div>
+                <div class="card-subtitle">문법으로 마스터하는 중학 영문법 특강</div>
+            </div>
+            <div class="card-body">
+                <p class="main-copy">"활용하지 못 하는 문법은 문법이 아니다!"</p>
+
+                <div class="info-box">
+                    <i>🤔</i> "내신 문제 풀이 방법을 몰라 헤매고 답답한가요?"
+                </div>
+                <div class="info-box">
+                    <i>🤔</i> "객관식은 괜찮은데 서술형 영작만 쓰려면 막막한가요?"
+                </div>
+
+                <div class="highlight-mint">
+                    ✨ 양쪽 모두 실력을 키우는<br>
+                    <strong>특별한 공부</strong>가 필요할 때!
+                </div>
+
+                <p style="text-align:center; margin-bottom:10px; color:#555; font-size:0.95rem;">
+                    학기 중에는 집중하기 힘들었던<br>
+                    <strong>[문법]</strong> 및 <strong>[서술형 영작]</strong>을 완벽하게 잡습니다.
+                </p>
+
+                <div class="subject-box">
+                    <div class="subject-title">🎯 수업 목표</div>
+                    <ul class="check-list">
+                        <li>중등 <strong>수행평가</strong> 마스터</li>
+                        <li>중등 <strong>내신</strong> 마스터</li>
+                        <li><strong>고등 영어</strong> 대비까지!</li>
+                    </ul>
+                    <p style="margin-top:10px; font-size:0.85rem; color:#888;">
+                        (예비중1 / 예비중2 / 예비중3 필수 수강)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <div class="card-header">
+                <div class="card-title">
+                    예비고1 대상 코스
+                    <span class="program-badge">고등어 맛보기</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="info-box">
+                    <i>🤔</i> "고등학교 영어와 중학교 영어의 다른 점은 무엇인지 알고 싶다면?"
+                </div>
+                <div class="info-box">
+                    <i>🤔</i> "고등영어의 고득점을 가르는 서술형을 대비하고 싶다면?"
+                </div>
+
+                <div class="highlight-mint">
+                    ✨ 진짜 실력을 키우는<br>
+                    <strong>고등 영어 집중 코스</strong>
+                </div>
+
+                <div class="subject-box">
+                    <div class="subject-title">🎓 고등부 집중 과정</div>
+                    <ul class="check-list">
+                        <li><strong>고1 5개년 3월 모의고사</strong> 집중 분석 <span style="font-size:0.9em; color:#666;">(중간고사 대비)</span></li>
+                        <li>실전 감각 향상을 위한 <strong>모의고사 5회</strong> 실시</li>
+                        <li>고등 필수 <strong>문법 개념 속성 정리</strong></li>
+                        <li>자체 제작 <strong>2000개 어휘 & 워크북</strong> 제공</li>
+                    </ul>
+                    <p class="emphasis" style="margin-top:15px; font-size:0.9rem; text-align:center;">
+                        * 고등부 특강 참여는 재원생 및 재원생 학부모 추천만 받음
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--primary);" data-aos="zoom-in">
+            <div class="card-header" style="text-align:center; border:none; padding-bottom:5px;">
+                <div class="card-title" style="display:block;">📢 방학 특강 설명회 안내</div>
+            </div>
+            <div class="card-body" style="text-align:center;">
+                <p style="font-size:1.1rem; font-weight:bold; text-align:center;">
+                    12월 17일 수요일 오전 10시<br>
+                    <span style="font-weight:normal; font-size:0.95rem; color:#666;">(초등부 설명회)</span>
+                </p>
+                <hr style="border:0; border-top:1px dashed #ddd; margin:15px 0;">
+                <p style="font-size:1.1rem; font-weight:bold; text-align:center;">
+                    12월 18일 목요일 오전 10시<br>
+                    <span style="font-weight:normal; font-size:0.95rem; color:#666;">(중등부 설명회)</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            문의 사항은 카카오톡 채널 채팅으로 문의 주세요.
+        </div>
+
+    </div>
+
+    <div class="floating-bar" data-aos="fade-up" data-aos-offset="0">
+        <a href="https://forms.gle/shTvofaZ9rot29vV9" target="_blank" class="btn btn-apply">
+            📝 특강 설명회 신청서
+        </a>
+        <a href="http://pf.kakao.com/_iyixjC/chat" target="_blank" class="btn btn-kakao">
+            💬 카톡 문의
+        </a>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>
